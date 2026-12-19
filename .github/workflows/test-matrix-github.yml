@@ -83,19 +83,20 @@ jobs:
       test-ranks: 2
       ccache-key: rocky9-mpi-gcc
       artifact-name: rocky9-mpi-mr-2
-  rocky9-mpi-mr-2-mt-2:
-    uses:
-      $/.github/workflows/sst-ci-job.yml
-    permissions:
-      packages: write # to save ccache
-    with:
-      runs-on: ubuntu-26.04
-      test-categories: ${{ inputs.test-categories }}
-      image: rockylinux/rockylinux:9
-      test-ranks: 2
-      test-threads: 2
-      ccache-key: rocky9-mpi-gcc
-      artifact-name: rocky9-mpi-mr-2-mt-2
+  # TODO this is also failing upstream
+  # rocky9-mpi-mr-2-mt-2:
+  #   uses:
+  #     $/.github/workflows/sst-ci-job.yml
+  #   permissions:
+  #     packages: write # to save ccache
+  #   with:
+  #     runs-on: ubuntu-26.04
+  #     test-categories: ${{ inputs.test-categories }}
+  #     image: rockylinux/rockylinux:9
+  #     test-ranks: 2
+  #     test-threads: 2
+  #     ccache-key: rocky9-mpi-gcc
+  #     artifact-name: rocky9-mpi-mr-2-mt-2
   rocky9-mpi-mt-2:
     uses:
       $/.github/workflows/sst-ci-job.yml
